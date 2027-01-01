@@ -282,5 +282,16 @@ def main():
     print(out["state"], out.get("title", ""))
 
 
+def dropped():
+    """When the check breaks off, the post must not keep the labels of an earlier one: the map would go on trusting it."""
+    event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+    issue = event["issue"]
+    http(f"https://api.github.com/repos/{event['repository']['full_name']}/issues/{issue['number']}", "PATCH", dict(labels=[l["name"] for l in issue["labels"] if l["name"] not in STATES]), os.environ["GITHUB_TOKEN"])
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        dropped()
+        raise

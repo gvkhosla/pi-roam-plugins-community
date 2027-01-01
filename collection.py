@@ -1,7 +1,7 @@
 """Checks the collections: python3 collection.py [folder]   every collections/*.json (a pull request, run by .github/workflows/collections.yml)
 and the posts made with the form "Share a collection" (check.py hands them over). Somebody with write access looks at a post and gives it the label "accept": then the same check runs once more and writes the file.
 What people write is data: it is read, never run, and a text that holds a link or HTML is refused, not repaired."""
-import base64, json, os, pathlib, re, sys, unicodedata
+import base64, datetime, json, os, pathlib, re, sys, unicodedata
 from check import MAP, MARK, http, safe
 
 OURS, OWNER = "RoamHub", "gvkhosla"
@@ -186,6 +186,14 @@ def answer(body, author, plugins, others):
     return dict(state="needs-work" if bad else "ready", slug=slug, collection=c, text=say)
 
 
+def fresh(repo, number, token, minutes=15):
+    """Was the post changed just now? Then it may not be the one that was looked at when the label was given."""
+    owner, name = repo.split("/")
+    asked = {"query": "query($o:String!,$n:String!,$i:Int!){repository(owner:$o,name:$n){issue(number:$i){lastEditedAt}}}", "variables": {"o": owner, "n": name, "i": number}}
+    at = http("https://api.github.com/graphql", "POST", asked, token)["data"]["repository"]["issue"]["lastEditedAt"]
+    return bool(at) and datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(at.replace("Z", "+00:00")) < datetime.timedelta(minutes=minutes)
+
+
 def post(event, token):
     """A post was made, edited or given a label."""
     issue, repo = event["issue"], event["repository"]["full_name"]
@@ -200,7 +208,10 @@ def post(event, token):
     names = [l["name"] for l in issue["labels"] if l["name"] not in STATES | {"accept"}] + ["collection", out["state"]]
     change = dict(labels=names, title="Collection: " + safe(out["collection"]["title"], TITLE))
     say = MARK + "\n" + out["text"]
-    if accept and out["state"] == "ready":
+    late = accept and out["state"] == "ready" and fresh(repo, number, token)
+    if late:
+        say = MARK + "\nThis post was changed in the last 15 minutes. Please read it once more, then give it the label `accept` again."
+    if accept and out["state"] == "ready" and not late:
         call(f"/contents/collections/{out['slug']}.json", "PUT", dict(message=f"Collection: {safe(out['collection']['title'], TITLE)} by {out['collection']['by']} (#{number})", content=base64.b64encode(text(out["collection"]).encode()).decode()))
         change |= dict(state="closed", state_reason="completed")
         say = MARK + f"\nIt is in, thank you. Its page comes with the next update, usually within about two hours: {MAP}/collections/{out['slug']}\n\nTo change it later, edit its file in the folder `collections`."
