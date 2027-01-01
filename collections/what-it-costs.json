@@ -1,0 +1,31 @@
+{
+  "title": "Know what it costs",
+  "line": "See where the money goes, and make a plan last until the end of the week.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "arnim/pi-roam-session-breakdown",
+      "why": "A calendar of your days that shows which used most, and on which models."
+    },
+    {
+      "key": "danieldekay/pi-subagent-usage",
+      "why": "Shows in dollars what each helper your agent starts has cost."
+    },
+    {
+      "key": "Mayhopar/i-need-to-pi/limits",
+      "why": "Small rings in the sidebar fill up as you use your Claude and Codex plans."
+    },
+    {
+      "key": "utsengar/pi-roam-subscription-maxxer",
+      "why": "Uses your Claude plan, then ChatGPT, then something cheap, in the same chat."
+    },
+    {
+      "key": "socaseinpoint/pi-roam-context-reminder",
+      "why": "Asks agents to finish up before a chat grows too long. You say when."
+    },
+    {
+      "key": "cpepper96/pi-speedometer/roam",
+      "why": "A dashboard from the eighties that shows how fast your model really writes."
+    }
+  ]
+}

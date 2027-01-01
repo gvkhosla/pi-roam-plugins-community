@@ -1,0 +1,48 @@
+name: Share a collection
+description: The plugins you would miss, and why. It gets a page with your name.
+title: "Collection: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your own setup, or plugins that go well together for one thing. [See the others](https://khosla.dev/pi-roam-plugins/collections).
+  - type: input
+    id: name
+    attributes:
+      label: Name of the collection
+      description: What it is for, in a few words. 48 characters at most.
+      placeholder: From your phone
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: In one line
+      description: Who is it for, or what gets better? 100 characters at most.
+      placeholder: Your agents keep working at home. You look in from the sofa or the train.
+    validations:
+      required: true
+  - type: textarea
+    id: plugins
+    attributes:
+      label: The plugins
+      description: 4 to 12, one on each line. First the link, then a sentence that says what it does for you, 90 characters at most. At most half of them your own.
+      placeholder: |
+        https://github.com/LEUNGUU/pi-pocket Your sessions become a chat list, with everything in reach of your thumb.
+        https://github.com/j10t-dev/roam-phone-upload Take a photo with your phone, and it lands in your message.
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: How do you use it?
+      description: If it is your own setup, tell us what a day with it is like. 600 characters at most.
+    validations:
+      required: false
+  - type: textarea
+    id: picture
+    attributes:
+      label: A picture of your Pi Roam
+      description: Drop one picture in here. Everybody will see it, so look first that no names, mails, keys or private work are in it.
+    validations:
+      required: false

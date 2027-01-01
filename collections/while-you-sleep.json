@@ -1,0 +1,31 @@
+{
+  "title": "While you sleep",
+  "line": "Give it work in the evening, and read what came of it over breakfast.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "badlogic/pi-roam-automation",
+      "why": "Ask for something every morning or every few hours, and get a report each time."
+    },
+    {
+      "key": "noahsaso/pi-roam-monitor",
+      "why": "Wakes your agent when something happens, such as a failed test or a reply."
+    },
+    {
+      "key": "sviataslau/pi-roam-background-jobs",
+      "why": "Long commands run on their own, and the agent wakes up when they are done."
+    },
+    {
+      "key": "PedroKlein/pi-roam-plugins/plugins/away",
+      "why": "Keeps your Mac awake while agents work, and lets it sleep soon after."
+    },
+    {
+      "key": "psteinweber/pi-roam-wow-inbox",
+      "why": "In the morning, one list of what your agents need from you."
+    },
+    {
+      "key": "patricktree/pi-roam-autoretro",
+      "why": "Your agent looks back at its work and says what would go better next time."
+    }
+  ]
+}

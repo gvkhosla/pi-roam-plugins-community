@@ -10,6 +10,10 @@
 
 Most plugins are found by themselves: projects with the topic `pi-roam-plugin`, for example.
 
+## Share a collection
+
+Which plugins would you miss? [Share them](COLLECTIONS.md), each with a sentence that says why, and [others can take them into their own Pi](https://khosla.dev/pi-roam-plugins/collections).
+
 ## Trending
 
 The page leads with the plugins that gained the most GitHub stars in the last 24 hours. To help one up, star it on GitHub.

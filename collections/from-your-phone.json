@@ -1,0 +1,31 @@
+{
+  "title": "From your phone",
+  "line": "Your agents keep working at home. You look in from the sofa or the train.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "LEUNGUU/pi-pocket",
+      "why": "Your sessions become a chat list, with everything in reach of your thumb."
+    },
+    {
+      "key": "Lamer217/pi-roam-web-push",
+      "why": "Your phone tells you when an agent is done, failed or has a question."
+    },
+    {
+      "key": "geronimi73/pi-roam-tinyasr",
+      "why": "Speak instead of typing. Your voice becomes text on the phone itself."
+    },
+    {
+      "key": "j10t-dev/roam-phone-upload",
+      "why": "Take a photo with your phone, and it lands in the message on your computer."
+    },
+    {
+      "key": "badlogic/pi-roam-desktop-apps",
+      "why": "Put one chat or one small tool on your home screen, with an icon of its own."
+    },
+    {
+      "key": "itsaxon/pi-roam-tailscale",
+      "why": "Reach your Pi from anywhere over your own private Tailscale network."
+    }
+  ]
+}

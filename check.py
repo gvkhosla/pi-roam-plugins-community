@@ -139,6 +139,9 @@ def main():
     number, get = issue["number"], lambda url: http(url, token=token if url.startswith("https://api.github.com/") else None)
     if event["action"] == "edited" and "body" not in event.get("changes", {}):
         return
+    import collection
+    if collection.is_post(issue["body"]):
+        return collection.post(event, token)
     plugins = http(MAP + "/plugins.json")["plugins"]
     out = judge(issue["body"], issue["user"]["login"], plugins, get)
     key = re.search(r"\(([^()]+)\)$", out.get("title", ""))

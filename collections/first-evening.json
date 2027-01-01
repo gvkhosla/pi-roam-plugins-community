@@ -1,0 +1,35 @@
+{
+  "title": "Your first evening with Pi Roam",
+  "line": "Small comforts you notice right away. Add them one at a time.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "dbachelder/pi-roam-threads",
+      "why": "Sorts your chats into what waits for you, what is running and what is done."
+    },
+    {
+      "key": "w3cj/pi-roam-styles",
+      "why": "Change fonts, sizes, corners and tabs, and watch the page change as you go."
+    },
+    {
+      "key": "badlogic/pi-roam-voice",
+      "why": "Talk to your agent and hear it answer. The voices run on your own computer."
+    },
+    {
+      "key": "rolandkakonyi/pi-roam-annotations",
+      "why": "Comment on sentences in an answer as you read, then send all comments at once."
+    },
+    {
+      "key": "vandaimer/pi-threads",
+      "why": "Ask a side question without losing your place in the main chat."
+    },
+    {
+      "key": "chsanch/pi-roam-plan-limits",
+      "why": "See how much of your plan you have used, right below the message box."
+    },
+    {
+      "key": "isagi-y0ichi/pi-plugin-board",
+      "why": "After a few weeks, see which plugins you really use and which can go."
+    }
+  ]
+}

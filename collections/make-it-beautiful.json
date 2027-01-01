@@ -1,0 +1,35 @@
+{
+  "title": "Make it beautiful",
+  "line": "You look at it all day, so let it look like yours. Try them one by one.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "heinz-evil-inc/pi-roam-gallery-themes",
+      "why": "Put a Monet or a Hokusai behind your chats, or a picture of your own."
+    },
+    {
+      "key": "leandrocp/pi-roam-lumis-themes",
+      "why": "Pick from more than 200 colour themes, one for the day and one for the night."
+    },
+    {
+      "key": "sviataslau/pi-roam-tufte-markdown",
+      "why": "Long answers read like a well printed book, with centred titles and quiet lines."
+    },
+    {
+      "key": "tanishqkancharla/pi-roam-maui",
+      "why": "Softer colours and shapes, and a small movement when you send a message."
+    },
+    {
+      "key": "bestdonger/pi-roam-aurora-glass",
+      "why": "Northern lights behind panes of glass, in light and dark."
+    },
+    {
+      "key": "AlucarDWeb/pi-tern-look",
+      "why": "Rounded islands on a black frame, with 102 themes to go with them."
+    },
+    {
+      "key": "smeidu/pi-roam-ux-reframe-themes",
+      "why": "Four looks with a character of their own, from plain ink on paper to Pineapple."
+    }
+  ]
+}
