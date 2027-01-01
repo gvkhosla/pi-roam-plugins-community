@@ -1,7 +1,7 @@
 {
   "title": "Know what it costs",
   "line": "See where the money goes, and make a plan last until the end of the week.",
-  "by": "Pi Roam Plugins",
+  "by": "RoamHub",
   "plugins": [
     {
       "key": "arnim/pi-roam-session-breakdown",

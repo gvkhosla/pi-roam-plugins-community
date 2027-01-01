@@ -1,7 +1,7 @@
 {
   "title": "Work on a small screen",
   "line": "More room for the words, and less around them.",
-  "by": "Pi Roam Plugins",
+  "by": "RoamHub",
   "plugins": [
     {
       "key": "svensvx/pi-roam-modern-design/look",

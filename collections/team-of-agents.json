@@ -1,7 +1,7 @@
 {
   "title": "Run a team of agents",
   "line": "For work too big for one chat. Start with one of the first three.",
-  "by": "Pi Roam Plugins",
+  "by": "RoamHub",
   "plugins": [
     {
       "key": "benvinegar/pi-roam-projects",

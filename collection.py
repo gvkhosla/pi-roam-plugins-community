@@ -4,7 +4,7 @@ What people write is data: it is read, never run, and a text that holds a link o
 import base64, json, os, pathlib, re, sys, unicodedata
 from check import MAP, MARK, http, safe
 
-OURS, OWNER = "Pi Roam Plugins", "gvkhosla"
+OURS, OWNER = "RoamHub", "gvkhosla"
 TITLE, LINE, WHY, USE, LEAST, MOST = 48, 100, 90, 600, 4, 12
 KEY = re.compile(r"[\w.-]+/[\w.-]+(?:/[\w.@+-]+)*")
 PICTURE = re.compile(r"https://github\.com/user-attachments/assets/[0-9a-f-]{36}")

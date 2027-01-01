@@ -1,4 +1,4 @@
-# Pi Roam Plugins: add yours
+# RoamHub: add yours
 
 [roamhub.dev](https://roamhub.dev) is a map of every public [Pi Roam](https://pi.dev/roam) plugin we can find. Is yours missing? Send it in here.
 

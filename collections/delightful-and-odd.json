@@ -1,7 +1,7 @@
 {
   "title": "Delightful and odd",
   "line": "Nobody needs these. That is why they are here.",
-  "by": "Pi Roam Plugins",
+  "by": "RoamHub",
   "plugins": [
     {
       "key": "PedroKlein/pi-roam-plugins/plugins/pets",
