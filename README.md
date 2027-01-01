@@ -27,4 +27,4 @@ Most plugins are found by themselves: projects with the topic `pi-roam-plugin`, 
 
 Being on the map or upvoted is no safety check. Read a plugin's code before you install it. Please don't ask for votes in bulk or buy them; such posts are hidden. To have yours taken off, open a post or write to [@geetkhosla](https://x.com/geetkhosla).
 
-Pi Roam is made by [Earendil](https://earendil.com). This is a community project.
+Pi Roam is open source, made by [Earendil](https://earendil.com). Pi is a trademark of Earendil Inc. This project is not affiliated with, endorsed by, or sponsored by Earendil Inc.
