@@ -1,0 +1,31 @@
+{
+  "title": "Not only for code",
+  "line": "Mail, money, music and a diary. Nobody here has to write a program.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "matthias/pi-roam-connections/plugins/connections",
+      "why": "Your agent can use your mail, files and calendar, and you decide how far."
+    },
+    {
+      "key": "T3-Venture-Labs-Limited/pi-roam-plugins/journal",
+      "why": "A few minutes of questions, morning and evening, kept in your own notes."
+    },
+    {
+      "key": "petriakovenko/pi-ledger",
+      "why": "Keep track of accounts and spending, and ask your agent where it all went."
+    },
+    {
+      "key": "jal-co/pi-roam-spotify",
+      "why": "Ask for something calm and it plays. The controls need Spotify Premium."
+    },
+    {
+      "key": "nguyenhoanrv/pi-roam-blog-lingo",
+      "why": "Paste a link and read the whole article in your own language."
+    },
+    {
+      "key": "IsroilovA/pi-roam-family-health",
+      "why": "Step on a Xiaomi scale and see which way the whole family is going."
+    }
+  ]
+}

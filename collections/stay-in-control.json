@@ -1,0 +1,31 @@
+{
+  "title": "Stay in control",
+  "line": "Agents can do a lot on your computer. These ask you first, or keep them elsewhere.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "PedroKlein/pi-roam-plugins/plugins/guard",
+      "why": "Commands that delete or overwrite a lot wait until you say yes."
+    },
+    {
+      "key": "Lamer217/pi-roam-sudo",
+      "why": "An agent shows you a command that needs full rights, and you allow it or not."
+    },
+    {
+      "key": "jal-co/pi-roam-stuff/plugins/hide-secrets",
+      "why": "Hides keys and passwords before a chat keeps them or a model reads them."
+    },
+    {
+      "key": "nebler/pi-roam-rivet",
+      "why": "Gives agents a small computer of their own, so they need not work on yours."
+    },
+    {
+      "key": "boxd-sh/boxd-pi-roam",
+      "why": "Gives agents a computer in the cloud that sleeps whenever nobody uses it."
+    },
+    {
+      "key": "thurstonsand/pi-permissions",
+      "why": "For programmers: write your own rules for what an agent has to ask about."
+    }
+  ]
+}

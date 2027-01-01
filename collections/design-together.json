@@ -1,0 +1,35 @@
+{
+  "title": "Design it together",
+  "line": "Show what you mean with a pen instead of a long message.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "forktheseguys/pig",
+      "why": "You and your agent sketch screens on one canvas, before there is any code."
+    },
+    {
+      "key": "isagi-y0ichi/pi-annotate",
+      "why": "Circle anything on the page, scribble a note and hand it to your agent."
+    },
+    {
+      "key": "rolandkakonyi/pi-roam-browser",
+      "why": "A real browser beside the chat. Point at the exact thing you want changed."
+    },
+    {
+      "key": "PedroKlein/pi-roam-plugins/plugins/mockups",
+      "why": "See three ways to do a screen next to each other, and pick one."
+    },
+    {
+      "key": "patricktree/pi-roam-imagediff",
+      "why": "Swipe between the old and the new picture, and keep the one you like."
+    },
+    {
+      "key": "narkaTee/pi-roam-android",
+      "why": "Use the Android app your agent is building, right beside the chat."
+    },
+    {
+      "key": "ethanolivertroy/pi-roam-plugins/plugins/drawio",
+      "why": "Ask for a diagram, then move the boxes and change the words yourself."
+    }
+  ]
+}

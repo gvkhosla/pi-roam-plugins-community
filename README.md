@@ -1,6 +1,6 @@
 # Pi Roam Plugins: add yours
 
-[khosla.dev/pi-roam-plugins](https://khosla.dev/pi-roam-plugins) is a map of every public [Pi Roam](https://pi.dev/roam) plugin we can find. Is yours missing? Send it in here.
+[roamhub.dev](https://roamhub.dev) is a map of every public [Pi Roam](https://pi.dev/roam) plugin we can find. Is yours missing? Send it in here.
 
 **[Add a plugin →](https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=submit.yml)**
 
@@ -12,12 +12,16 @@ Most plugins are found by themselves: projects with the topic `pi-roam-plugin`, 
 
 ## Yours, but something is wrong?
 
-Every plugin has a page of its own, and so has every maker, for example [khosla.dev/pi-roam-plugins/by/badlogic](https://khosla.dev/pi-roam-plugins/by/badlogic). Its name, line and picture come from your project: change them there, and the map follows, usually within a day.
+Every plugin has a page of its own, and so has every maker, for example [roamhub.dev/by/badlogic](https://roamhub.dev/by/badlogic). Its name, line and picture come from your project: change them there, and the map follows, usually within a day.
 
 **[Correct a plugin of yours →](https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=mend.yml)** Another picture, line or kind, what is different about it, or take it off the map.
 
 - **How we know it is yours:** the project belongs to the account that opens the post. For a project of an organisation or a team, put your GitHub name into a file `.github/pi-roam-plugins.txt` in it.
 - **It holds as long as the post is open.** Close it, and the map shows what your project says.
+
+## Share a collection
+
+Which plugins would you miss? [Share them](COLLECTIONS.md), each with a sentence that says why, and [others can take them into their own Pi](https://roamhub.dev/collections).
 
 ## Trending
 

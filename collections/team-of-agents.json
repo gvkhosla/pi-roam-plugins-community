@@ -1,0 +1,31 @@
+{
+  "title": "Run a team of agents",
+  "line": "For work too big for one chat. Start with one of the first three.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "benvinegar/pi-roam-projects",
+      "why": "One agent splits up the work, others do the parts, and you see who needs you."
+    },
+    {
+      "key": "badlogic/pi-roam-coordinator",
+      "why": "You write in one chat that never ends, and it starts a helper for each task."
+    },
+    {
+      "key": "pasevin/kurowire",
+      "why": "Place agents on a big grid and draw lines for who talks to whom."
+    },
+    {
+      "key": "Mayhopar/i-need-to-pi/graph",
+      "why": "A live map of what every agent is doing, so you need not open each chat."
+    },
+    {
+      "key": "Yoliani/pi-roam-stack/plugins/pi-roam-council",
+      "why": "Ask several models the same question and see where they still disagree."
+    },
+    {
+      "key": "diegopetrucci/pi-roam-plugins/plugins/contrarian",
+      "why": "A second model argues against your plan before you follow it."
+    }
+  ]
+}

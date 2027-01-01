@@ -1,7 +1,7 @@
 """Answers a submission (judge) and a maker's correction of their own plugin (mend). A submission: is the plugin on the map already, is it a copy, does it hold a plugin of Pi Roam's, what is like it. What people write is data: it is read from the event file, never run, and only names that fit a strict pattern are repeated."""
 import base64, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 
-MAP = "https://khosla.dev/pi-roam-plugins"
+MAP = "https://roamhub.dev"
 MARK = "<!-- check -->"
 MEND = "https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=mend.yml"
 STOP = set("a an the for to of in on and or with your you it its is are that this from by as at pi roam plugin plugins adds shows lets session sessions agent agents".split())
@@ -255,6 +255,9 @@ def main():
         if re.search(r"\([\w./@+~-]+\)$", was) and event["sender"]["login"] != event["repository"]["owner"]["login"]:
             call(f"/{number}", "PATCH", dict(title=was))
         return
+    import collection
+    if collection.is_post(issue["body"]):
+        return collection.post(event, token)
     plugins = http(MAP + "/plugins.json")["plugins"]
     correct = "Link to your plugin on GitHub" in fields(issue["body"])
     old = next((c for c in call(f"/{number}/comments?per_page=100") if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARK)), None)

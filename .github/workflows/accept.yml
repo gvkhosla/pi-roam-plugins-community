@@ -1,0 +1,16 @@
+# The label "accept" on a post with a collection, which only people who look after this project can give, writes it into collections/.
+name: Accept
+on:
+  issues:
+    types: [labeled]
+permissions: { contents: write, issues: write }
+concurrency: { group: "issue-${{ github.event.issue.number }}", cancel-in-progress: false }
+jobs:
+  accept:
+    if: github.event.label.name == 'accept'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py
+        env: { GITHUB_TOKEN: "${{ github.token }}" }

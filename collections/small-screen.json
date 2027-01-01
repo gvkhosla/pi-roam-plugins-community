@@ -1,0 +1,31 @@
+{
+  "title": "Work on a small screen",
+  "line": "More room for the words, and less around them.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "svensvx/pi-roam-modern-design/look",
+      "why": "A flat, quiet look, with a message box that is one line high."
+    },
+    {
+      "key": "Mayhopar/pi-roam-spaces",
+      "why": "A tab for each project, so you only see the chats that belong to it."
+    },
+    {
+      "key": "j10t-dev/roam-settled",
+      "why": "Finished chats fold into one group at the foot of the list."
+    },
+    {
+      "key": "petealbertson/pi-roam-minimap",
+      "why": "A thin strip at the edge takes you back to any question in a long chat."
+    },
+    {
+      "key": "kostasxyz/pi-roam-terminal-tabs",
+      "why": "Terminals become a row of tabs, so their text gets the full width."
+    },
+    {
+      "key": "damtzi/pi-roam-sidebar-tweaks",
+      "why": "One key slides the sidebar away, and its sections stay folded."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Delightful and odd",
+  "line": "Nobody needs these. That is why they are here.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "PedroKlein/pi-roam-plugins/plugins/pets",
+      "why": "A small pet lives in your sidebar and brings you your agents' questions."
+    },
+    {
+      "key": "omarjmh/afterlight",
+      "why": "Ask about fire, and get one in the chat that turns when you move the wind."
+    },
+    {
+      "key": "mars-llm/pi-roam-arcade-gamelab",
+      "why": "Children say what game they want, a robot builds it, and they play it at once."
+    },
+    {
+      "key": "dayjobdoor/101studio",
+      "why": "A whole music studio for the Mac. Write a reggae song or run a radio show."
+    },
+    {
+      "key": "GregTheGreek/pi-youtube-break",
+      "why": "A video plays while your agent works, and goes away when it answers."
+    },
+    {
+      "key": "selop/raspberry-pi5-pi-roam/plugins/workbench",
+      "why": "Your Raspberry Pi on the start screen, to turn around and take apart."
+    }
+  ]
+}

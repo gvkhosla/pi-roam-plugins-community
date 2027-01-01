@@ -1,0 +1,27 @@
+{
+  "title": "Learn something",
+  "line": "An agent can do it for you. It can also help you understand it.",
+  "by": "Pi Roam Plugins",
+  "plugins": [
+    {
+      "key": "tmdgusya/Understanding",
+      "why": "Pi draws a map of a topic, and a word turns yellow once you can explain it."
+    },
+    {
+      "key": "Excoriate/pi-roam-workbench",
+      "why": "Follow code step by step, and guess what comes next before you look."
+    },
+    {
+      "key": "sounkou-bioinfo/pi-roam-line-explain",
+      "why": "Point at a line of code and read in a sentence what it does."
+    },
+    {
+      "key": "PedroKlein/pi-roam-plugins/plugins/explainers",
+      "why": "Ask how something works and get a page you can press, not a wall of text."
+    },
+    {
+      "key": "Bryant-Yang/pi-roam-labs",
+      "why": "Small experiments that show how agents remember, share work and ask."
+    }
+  ]
+}
