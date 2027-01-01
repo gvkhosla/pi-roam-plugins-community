@@ -5,7 +5,7 @@
 **[Add a plugin →](https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=submit.yml)**
 
 1. **Paste its GitHub link,** yours or one you like.
-2. **A minute later** you hear whether it has what Pi Roam needs, and which plugins are like it.
+2. **Wait a minute.** A reply tells you if anything is missing, and shows similar plugins.
 3. **If everything is there,** it comes onto the map at the next update, usually within about two hours. Nobody has to approve it.
 
 Most plugins are found by themselves: projects with the topic `pi-roam-plugin`, for example.
