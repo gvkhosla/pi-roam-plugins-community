@@ -24,7 +24,7 @@ ok = lambda c, s: print("ok  " if c else "BAD ", s) or c
 r = []
 j = lambda b, w=None, who="cy": check.judge(b, who, MAP, w)
 a = j(body("https://github.com/ann/usage")); r += [ok(a["state"] == "nominated" and a["title"] == "Usage (ann/usage)", "one that is here is nominated")]
-a = j(body("https://github.com/bo/kit")); r += [ok(a["state"] == "needs-work" and "2 plugins" in a["text"], "a project with several: which one?")]
+a = j(body("https://github.com/bo/kit")); r += [ok(a["state"] == "nominated" and "2 plugins" in a["text"], "a project with several: all here already")]
 a = j(body("https://github.com/bo/kit/tree/main/voice")); r += [ok(a["title"] == "Voice (bo/kit/voice)", "a folder picks the plugin")]
 a = j(body("https://github.com/cy/limits"), world({"plugin.json": M("Limits", "Shows the limits of your plans as rings in the rail, per account.")}), "cy"); r += [ok(a["state"] == "submitted" and a["title"] == "Limits (cy/limits)" and "Usage" in a["text"] and "don't" in a["text"], "a new one, with what is like it")]
 a = j(body("https://github.com/cy/limits", "Counts per project."), world({"plugin.json": M("Limits", "Shows the limits of your plans as rings in the rail, per account.")}), "dd"); r += [ok("Edit the post and say so" not in a["text"] and "somebody else" in a["text"], "told what is different, by another person")]
