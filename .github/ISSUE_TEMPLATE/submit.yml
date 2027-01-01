@@ -1,0 +1,19 @@
+name: Add or nominate a plugin
+description: Put a Pi Roam plugin on the map, or put one that is there up for the picks of the week.
+title: "Plugin: "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the plugin on GitHub
+      description: The project, or the folder of one plugin in it.
+      placeholder: https://github.com/you/your-plugin
+    validations:
+      required: true
+  - type: textarea
+    id: different
+    attributes:
+      label: What does it do that others like it don't?
+      description: One or two sentences. They are shown with the plugin.
+    validations:
+      required: false
