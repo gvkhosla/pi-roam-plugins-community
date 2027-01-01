@@ -1,5 +1,5 @@
 {
-  "title": "Your first evening with Pi Roam",
+  "title": "Your first day with Pi Roam",
   "line": "Small comforts you notice right away. Add them one at a time.",
   "by": "RoamHub",
   "plugins": [
@@ -29,7 +29,7 @@
     },
     {
       "key": "isagi-y0ichi/pi-plugin-board",
-      "why": "After a few weeks, see which plugins you really use and which can go."
+      "why": "Later on, see which plugins you really use and which can go."
     }
   ]
 }
