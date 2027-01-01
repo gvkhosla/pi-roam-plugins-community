@@ -1,0 +1,14 @@
+name: Plugin of the day
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 crown.py
+        env: { GITHUB_TOKEN: "${{ github.token }}" }

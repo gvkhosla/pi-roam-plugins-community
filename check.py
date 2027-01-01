@@ -103,14 +103,14 @@ def judge(body, author, plugins, get):
     if not where:
         return dict(state="needs-work", text="I cannot read a GitHub link there. Edit the post, and I look again. It should look like `https://github.com/you/your-plugin`.")
     project, path = where
-    vote = "**Vote with 👍 on the post at the top.** The ones with the most votes lead the page each week."
+    vote = f"**Upvote with 👍 on the post at the top.** [The day]({MAP}#today) ends at midnight UTC, and the one with the most upvotes is the plugin of the day."
     known = [p for p in plugins if p["project"].lower() == project.lower()]
     one = next((p for p in known if p["key"].lower() == (project + "/" + path).lower()), None) if path else known[0] if len(known) == 1 else None
     if one:
-        return dict(state="nominated", title=f"{safe(one['name'])} ({one['key']})", text=f"{here(one)} is on the map, and now up for the picks of the week.\n\n{vote}")
+        return dict(state="nominated", title=f"{safe(one['name'])} ({one['key']})", text=f"{here(one)} is up today.\n\n{vote}")
     if known and not path:
         few = "\n".join(f"- {here(p)}: `{p['url']}`" for p in known[:30])
-        return dict(state="needs-work", text=f"This project is on the map with {len(known)} plugins, and new ones in it are found without anybody's help. To put one of them up for the picks, edit the post and link its own folder:\n\n{few}")
+        return dict(state="needs-work", text=f"This project is on the map with {len(known)} plugins, and new ones in it are found without anybody's help. To launch one of them, edit the post and link its own folder:\n\n{few}")
     found, why = manifests(project, path, get)
     if why is None:
         raise RuntimeError("GitHub did not answer")
@@ -118,7 +118,7 @@ def judge(body, author, plugins, get):
         return dict(state="needs-work", text=why + "\n\nEdit the post, and I look again.")
     if len(found) > 1 and path not in [f for f, _ in found]:
         name = project.split("/")[1]
-        return dict(state="submitted", title=f"{safe(name)}, {len(found)} plugins ({project})", text=f"Found {len(found)} plugins: {', '.join(safe(m['title']) for _, m in found[:12])}. They come onto [the map]({MAP}) within about two hours.\n\nTo put one up for the picks of the week, send its own folder after that.")
+        return dict(state="submitted", title=f"{safe(name)}, {len(found)} plugins ({project})", text=f"Found {len(found)} plugins: {', '.join(safe(m['title']) for _, m in found[:12])}. They come onto [the map]({MAP}) within about two hours.\n\nTo launch one for its day, send its own folder.")
     folder, m = next((x for x in found if x[0] == path), found[0])
     twin = copy_of(m, project, plugins)
     if twin:
@@ -132,28 +132,12 @@ def judge(body, author, plugins, get):
     return dict(state="submitted", title=f"{safe(m['title'])} ({key})", text=f"{text}\n\n{vote}" + ("" if author.lower() == project.split("/")[0].lower() else "\n\nThank you for sending somebody else's work."))
 
 
-def picked(key, plugins):
-    """What the label `pick` means for this plugin: a pick needs a picture and an install in one line."""
-    p = next((p for p in plugins if p["key"].lower() == key.lower()), None)
-    if not p:
-        return "Chosen, and it leads the page once it is on the map."
-    lacks = [t for t, has in (("a picture in its README, from the project itself", p.get("picture")), ("an install in one line: a `plugin.json` at the top of the project, or its folder under `chord.plugins` in `package.json`", p.get("install"))) if not has]
-    if lacks:
-        return "Chosen for the picks of the week, but it still needs " + " and ".join(lacks) + ". Once that is there, it goes to the front by itself."
-    return f"🏁 **Picked.** It leads [the page]({MAP}) from the next update on. A badge for the README:\n\n```\n[![Picked on the Pi Roam map]({MAP}/picked.svg)]({MAP}?plugin={key})\n```"
-
-
 def main():
     event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
     issue, token = event["issue"], os.environ["GITHUB_TOKEN"]
     api = f"https://api.github.com/repos/{event['repository']['full_name']}/issues"
     call = lambda path, method="GET", body=None: http(api + path, method, body, token)
     number, get = issue["number"], lambda url: http(url, token=token if url.startswith("https://api.github.com/") else None)
-    if event["action"] == "labeled":
-        key = re.search(r"\(([\w.-]+/[\w./@+-]+)\)$", issue["title"])
-        if key:
-            call(f"/{number}/comments", "POST", dict(body=picked(key[1], http(MAP + "/plugins.json")["plugins"])))
-        return
     if event["action"] == "edited" and "body" not in event.get("changes", {}):
         return
     plugins = http(MAP + "/plugins.json")["plugins"]
@@ -162,7 +146,7 @@ def main():
     if key:
         others = [i for i in call("?state=open&per_page=100") if i["number"] != number and "pull_request" not in i and i["title"].lower().endswith("(" + key[1].lower() + ")")]
         if others:
-            out = dict(state="nominated", drop=True, close=True, text=f"This one has a post already: #{min(i['number'] for i in others)}. Please give your 👍 there, so that the votes stay together.")
+            out = dict(state="nominated", drop=True, close=True, text=f"This one has had its launch: #{min(i['number'] for i in others)}. A plugin has one day, and one post for its upvotes. Your 👍 is welcome there.")
     labels = [l["name"] for l in issue["labels"] if l["name"] not in STATES] + ([] if out.get("drop") else [out["state"]])
     change = dict(labels=labels, state="closed" if out.get("close") else "open")
     if out.get("close"):

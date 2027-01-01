@@ -1,5 +1,5 @@
-name: Add or nominate a plugin
-description: Put a Pi Roam plugin on the map, or put one that is there up for the picks of the week.
+name: Launch a plugin
+description: Give a Pi Roam plugin its day. If it is not on the map yet, this puts it there.
 title: "Plugin: "
 body:
   - type: input

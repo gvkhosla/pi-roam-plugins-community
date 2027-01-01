@@ -1,12 +1,11 @@
 name: Check
 on:
   issues:
-    types: [opened, edited, labeled]
+    types: [opened, edited]
 permissions: { contents: read, issues: write }
 concurrency: { group: "issue-${{ github.event.issue.number }}", cancel-in-progress: false }
 jobs:
   check:
-    if: github.event.action != 'labeled' || github.event.label.name == 'pick'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
