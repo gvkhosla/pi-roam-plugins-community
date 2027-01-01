@@ -7,7 +7,7 @@
 ## How it works
 
 1. **Launch.** Paste the link of a plugin, yours or one you like.
-2. **Upvote.** Give a 👍 on the post of the ones you like. The page shows the count live.
+2. **Upvote.** One click on [the page](https://khosla.dev/pi-roam-plugins#launched), no sign-in. Each browser has one upvote for each plugin.
 
 Upvotes lift a plugin in the list, and time lets it sink, so there is something new to see most days.
 

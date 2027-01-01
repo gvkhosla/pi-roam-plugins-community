@@ -103,7 +103,7 @@ def judge(body, author, plugins, get):
     if not where:
         return dict(state="needs-work", text="I cannot read a GitHub link there. Edit the post, and I look again. It should look like `https://github.com/you/your-plugin`.")
     project, path = where
-    vote = f"**Upvote with 👍 on the post at the top.** Upvotes lift it in [the list]({MAP}#launched)."
+    vote = f"**[Upvote it on the page]({MAP}#launched)**, with one click. Upvotes lift it in the list."
     known = [p for p in plugins if p["project"].lower() == project.lower()]
     one = next((p for p in known if p["key"].lower() == (project + "/" + path).lower()), None) if path else known[0] if len(known) == 1 else None
     if one:
@@ -146,7 +146,7 @@ def main():
     if key:
         others = [i for i in call("?state=open&per_page=100") if i["number"] != number and "pull_request" not in i and i["title"].lower().endswith("(" + key[1].lower() + ")")]
         if others:
-            out = dict(state="nominated", drop=True, close=True, text=f"This one is launched already: #{min(i['number'] for i in others)}. Please give your 👍 there, so that the upvotes stay together.")
+            out = dict(state="nominated", drop=True, close=True, text=f"This one is launched already: #{min(i['number'] for i in others)}. You can [upvote it on the page]({MAP}#launched).")
     labels = [l["name"] for l in issue["labels"] if l["name"] not in STATES] + ([] if out.get("drop") else [out["state"]])
     change = dict(labels=labels, state="closed" if out.get("close") else "open")
     if out.get("close"):
