@@ -36,4 +36,6 @@ a = j(body("https://github.com/cy/many"), world({"a/plugin.json": M("A", "one th
 a = j("hello @everyone"); r += [ok(a["state"] == "needs-work" and "@" not in a["text"], "no link")]
 a = j(body("https://github.com/cy/evil"), world({"plugin.json": M("X](http://bad) @all `$(rm)` <img>", "does things nobody else does at all")})); r += [ok("@" not in a["text"].replace("@", "@", 0) and "](http://bad" not in a["text"] and "<img" not in a["text"] and "`$" not in a["text"], "a name full of tricks")]
 r += [ok(check.link("https://github.com/a/b/tree/main/../../c") is None, "a path that climbs out")]
+full = dict(MAP[0], picture=True, install="x")
+r += [ok("Picked" in check.picked("ann/usage", [full]), "a pick"), ok("needs a picture" in check.picked("ann/usage", [dict(full, picture=False)]) and "install" not in check.picked("ann/usage", [dict(full, picture=False)]), "a pick without a picture")]
 raise SystemExit(0 if all(r) else 1)

@@ -132,6 +132,17 @@ def judge(body, author, plugins, get):
     return dict(state="submitted", title=f"{safe(m['title'])} ({key})", text=f"{text}\n\n{vote}" + ("" if author.lower() == project.split("/")[0].lower() else "\n\nThank you for sending somebody else's work."))
 
 
+def picked(key, plugins):
+    """What the label `pick` means for this plugin: a pick needs a picture and an install in one line."""
+    p = next((p for p in plugins if p["key"].lower() == key.lower()), None)
+    if not p:
+        return "Chosen, and it leads the page once it is on the map."
+    lacks = [t for t, has in (("a picture in its README, from the project itself", p.get("picture")), ("an install in one line: a `plugin.json` at the top of the project, or its folder under `chord.plugins` in `package.json`", p.get("install"))) if not has]
+    if lacks:
+        return "Chosen for the picks of the week, but it still needs " + " and ".join(lacks) + ". Once that is there, it goes to the front by itself."
+    return f"🏁 **Picked.** It leads [the page]({MAP}) from the next update on. A badge for the README:\n\n```\n[![Picked on the Pi Roam map]({MAP}/picked.svg)]({MAP}?plugin={key})\n```"
+
+
 def main():
     event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
     issue, token = event["issue"], os.environ["GITHUB_TOKEN"]
@@ -141,7 +152,7 @@ def main():
     if event["action"] == "labeled":
         key = re.search(r"\(([\w.-]+/[\w./@+-]+)\)$", issue["title"])
         if key:
-            call(f"/{number}/comments", "POST", dict(body=f"🏁 **Picked.** It leads [the page]({MAP}) from the next update on. A badge for the README:\n\n```\n[![Picked on the Pi Roam map]({MAP}/picked.svg)]({MAP}?plugin={key[1]})\n```"))
+            call(f"/{number}/comments", "POST", dict(body=picked(key[1], http(MAP + "/plugins.json")["plugins"])))
         return
     if event["action"] == "edited" and "body" not in event.get("changes", {}):
         return
