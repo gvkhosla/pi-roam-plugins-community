@@ -1,0 +1,80 @@
+name: Correct a plugin of yours
+description: Another picture, a better line, the right kind, or take it off the map.
+title: "Correct: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **The quickest way is in your own project:** its name, line and picture come from there. Change them, and the map follows, usually within a day.
+
+        For everything else, fill in what should change and leave the rest empty. It holds as long as this post is open.
+  - type: input
+    id: link
+    attributes:
+      label: Link to your plugin on GitHub
+      description: The project, or the folder of one plugin in it.
+      placeholder: https://github.com/you/your-plugin
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: Drop a picture here, or paste the link of one on GitHub. Wide ones look best, at least 800 pixels.
+    validations:
+      required: false
+  - type: input
+    id: about
+    attributes:
+      label: What it does, in one line
+      description: At most 240 letters.
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Leave it as it is
+        - "Agent teams & goals"
+        - "Automation & scheduling"
+        - "Boards & to-dos"
+        - "Chat, mail & connected services"
+        - "Context & compaction"
+        - "Conversation tools"
+        - "Documents & creative work"
+        - "Games & hardware"
+        - "Git, PRs & code"
+        - "Inbox, questions & alerts"
+        - "Languages"
+        - "Machines & sandboxes"
+        - "Memory & knowledge"
+        - "Models & other agents"
+        - "Plugins for plugins"
+        - "Remote access, hosting & APIs"
+        - "Rich answers & widgets"
+        - "Safety & approvals"
+        - "Samples & onboarding"
+        - "Secrets & sign-in"
+        - "Sessions & sidebar"
+        - "Themes & interface"
+        - "Usage & monitoring"
+        - "Voice & media"
+        - "Web, browsers & device control"
+        - "Work & everyday life"
+      default: 0
+    validations:
+      required: false
+  - type: textarea
+    id: different
+    attributes:
+      label: What does it do that others like it don't?
+      description: One or two sentences, at most 220 letters. They are shown with the plugin.
+    validations:
+      required: false
+  - type: checkboxes
+    id: remove
+    attributes:
+      label: Or take it off
+      options:
+        - label: Take it off the map

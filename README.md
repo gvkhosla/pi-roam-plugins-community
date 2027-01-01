@@ -10,6 +10,15 @@
 
 Most plugins are found by themselves: projects with the topic `pi-roam-plugin`, for example.
 
+## Yours, but something is wrong?
+
+Every plugin has a page of its own, and so has every maker, for example [khosla.dev/pi-roam-plugins/by/badlogic](https://khosla.dev/pi-roam-plugins/by/badlogic). Its name, line and picture come from your project: change them there, and the map follows, usually within a day.
+
+**[Correct a plugin of yours →](https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=mend.yml)** Another picture, line or kind, what is different about it, or take it off the map.
+
+- **How we know it is yours:** the project belongs to the account that opens the post. For a project of an organisation or a team, put your GitHub name into a file `.github/pi-roam-plugins.txt` in it.
+- **It holds as long as the post is open.** Close it, and the map shows what your project says.
+
 ## Trending
 
 The page leads with the plugins that gained the most GitHub stars in the last 24 hours. To help one up, star it on GitHub.
@@ -21,6 +30,6 @@ The page leads with the plugins that gained the most GitHub stars in the last 24
 
 ## Good to know
 
-Being on the map is no safety check. Read a plugin's code before you install it. To have yours taken off, open a post or write to [@geetkhosla](https://x.com/geetkhosla).
+Being on the map is no safety check. Read a plugin's code before you install it. To have yours taken off, [say so here](https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=mend.yml) or write to [@geetkhosla](https://x.com/geetkhosla).
 
 Pi Roam is open source, made by [Earendil](https://earendil.com). Pi is a trademark of Earendil Inc. This project is not affiliated with, endorsed by, or sponsored by Earendil Inc.

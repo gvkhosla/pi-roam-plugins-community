@@ -2,10 +2,14 @@ name: Check
 on:
   issues:
     types: [opened, edited]
+  issue_comment:
+    types: [created]
 permissions: { contents: read, issues: write }
 concurrency: { group: "issue-${{ github.event.issue.number }}", cancel-in-progress: false }
 jobs:
   check:
+    # A comment only counts when a maker answers the question whether the plugin is theirs.
+    if: github.event_name == 'issues' || (contains(github.event.issue.labels.*.name, 'needs-proof') && github.event.comment.user.id == github.event.issue.user.id)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
