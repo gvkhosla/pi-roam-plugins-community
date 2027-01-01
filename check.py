@@ -103,11 +103,11 @@ def judge(body, author, plugins, get):
     if not where:
         return dict(state="needs-work", text="I cannot read a GitHub link there. Edit the post, and I look again. It should look like `https://github.com/you/your-plugin`.")
     project, path = where
-    vote = f"**Upvote with 👍 on the post at the top.** [The day]({MAP}#today) ends at midnight UTC, and the one with the most upvotes is the plugin of the day."
+    vote = f"**Upvote with 👍 on the post at the top.** Upvotes lift it in [the list]({MAP}#launched)."
     known = [p for p in plugins if p["project"].lower() == project.lower()]
     one = next((p for p in known if p["key"].lower() == (project + "/" + path).lower()), None) if path else known[0] if len(known) == 1 else None
     if one:
-        return dict(state="nominated", title=f"{safe(one['name'])} ({one['key']})", text=f"{here(one)} is up today.\n\n{vote}")
+        return dict(state="nominated", title=f"{safe(one['name'])} ({one['key']})", text=f"{here(one)} is launched.\n\n{vote}")
     if known and not path:
         few = "\n".join(f"- {here(p)}: `{p['url']}`" for p in known[:30])
         return dict(state="needs-work", text=f"This project is on the map with {len(known)} plugins, and new ones in it are found without anybody's help. To launch one of them, edit the post and link its own folder:\n\n{few}")
@@ -118,7 +118,7 @@ def judge(body, author, plugins, get):
         return dict(state="needs-work", text=why + "\n\nEdit the post, and I look again.")
     if len(found) > 1 and path not in [f for f, _ in found]:
         name = project.split("/")[1]
-        return dict(state="submitted", title=f"{safe(name)}, {len(found)} plugins ({project})", text=f"Found {len(found)} plugins: {', '.join(safe(m['title']) for _, m in found[:12])}. They come onto [the map]({MAP}) within about two hours.\n\nTo launch one for its day, send its own folder.")
+        return dict(state="submitted", title=f"{safe(name)}, {len(found)} plugins ({project})", text=f"Found {len(found)} plugins: {', '.join(safe(m['title']) for _, m in found[:12])}. They come onto [the map]({MAP}) within about two hours.\n\nTo launch one of them, send its own folder.")
     folder, m = next((x for x in found if x[0] == path), found[0])
     twin = copy_of(m, project, plugins)
     if twin:
@@ -146,7 +146,7 @@ def main():
     if key:
         others = [i for i in call("?state=open&per_page=100") if i["number"] != number and "pull_request" not in i and i["title"].lower().endswith("(" + key[1].lower() + ")")]
         if others:
-            out = dict(state="nominated", drop=True, close=True, text=f"This one has had its launch: #{min(i['number'] for i in others)}. A plugin has one day, and one post for its upvotes. Your 👍 is welcome there.")
+            out = dict(state="nominated", drop=True, close=True, text=f"This one is launched already: #{min(i['number'] for i in others)}. Please give your 👍 there, so that the upvotes stay together.")
     labels = [l["name"] for l in issue["labels"] if l["name"] not in STATES] + ([] if out.get("drop") else [out["state"]])
     change = dict(labels=labels, state="closed" if out.get("close") else "open")
     if out.get("close"):

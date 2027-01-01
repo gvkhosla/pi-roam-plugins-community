@@ -1,16 +1,15 @@
 # Pi Roam Plugins: launch and vote
 
-[khosla.dev/pi-roam-plugins](https://khosla.dev/pi-roam-plugins) is a map of every public [Pi Roam](https://pi.dev/roam) plugin we can find. Here plugins are launched, one day each, and everybody votes.
+[khosla.dev/pi-roam-plugins](https://khosla.dev/pi-roam-plugins) is a map of every public [Pi Roam](https://pi.dev/roam) plugin we can find. Here you launch yours, and upvote the ones you like.
 
-**[Launch a plugin →](https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=submit.yml)** · **[Today's, by upvotes →](https://khosla.dev/pi-roam-plugins#today)**
+**[Launch a plugin →](https://github.com/gvkhosla/pi-roam-plugins-community/issues/new?template=submit.yml)** · **[What is launched →](https://khosla.dev/pi-roam-plugins#launched)**
 
-## The plugin of the day
+## How it works
 
-1. **Launch.** Paste the link of a plugin, yours or one you like. It is up for that day, next to the others launched on it.
+1. **Launch.** Paste the link of a plugin, yours or one you like.
 2. **Upvote.** Give a 👍 on the post of the ones you like. The page shows the count live.
-3. **Midnight, UTC.** The one with the most upvotes is the plugin of the day. It needs two at least; when two have the same, the earlier one wins. It wears a gold flag on the map and gets a badge for its README.
 
-A plugin has one launch, so choose its day well. Upvotes still count on its page afterwards.
+Upvotes lift a plugin in the list, and time lets it sink, so there is something new to see most days.
 
 ## New plugins
 
@@ -26,6 +25,6 @@ Most plugins are found by themselves: projects with the topic `pi-roam-plugin`, 
 
 ## Good to know
 
-Being on the map or winning a day is no safety check. Read a plugin's code before you install it. Please don't ask for votes in bulk or buy them; such posts are hidden. To have yours taken off, open a post or write to [@geetkhosla](https://x.com/geetkhosla).
+Being on the map or upvoted is no safety check. Read a plugin's code before you install it. Please don't ask for votes in bulk or buy them; such posts are hidden. To have yours taken off, open a post or write to [@geetkhosla](https://x.com/geetkhosla).
 
 Pi Roam is made by [Earendil](https://earendil.com). This is a community project.

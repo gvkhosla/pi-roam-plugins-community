@@ -1,7 +1,5 @@
 name: Plugin of the day
 on:
-  schedule:
-    - cron: "41 */3 * * *"
   workflow_dispatch:
 permissions: { contents: read, issues: write }
 jobs:

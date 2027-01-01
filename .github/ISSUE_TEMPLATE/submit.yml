@@ -1,5 +1,5 @@
 name: Launch a plugin
-description: Give a Pi Roam plugin its day. If it is not on the map yet, this puts it there.
+description: Show a Pi Roam plugin to everybody. If it is not on the map yet, this puts it there.
 title: "Plugin: "
 body:
   - type: input
