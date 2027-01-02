@@ -1,5 +1,5 @@
 name: Add a plugin
-description: Put a Pi Roam plugin on the map.
+description: Show your Pi Roam plugin to everybody. It stands under New plugins, where people can upvote it.
 title: "Plugin: "
 body:
   - type: input
@@ -14,6 +14,6 @@ body:
     id: different
     attributes:
       label: What does it do that others like it don't?
-      description: One or two sentences. They are shown with the plugin.
+      description: One or two sentences, in your own words. Is it a remix? Say of what. They are shown with the plugin.
     validations:
       required: false

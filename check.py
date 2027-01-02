@@ -108,6 +108,9 @@ def judge(body, author, plugins, get):
     project, path = where
     known = [p for p in plugins if p["project"].lower() == project.lower()]
     one = next((p for p in known if p["key"].lower() == (project + "/" + path).lower()), None) if path else known[0] if len(known) == 1 else None
+    if one and author.lower() == one["project"].split("/")[0].lower():
+        # Its maker shows it to everybody: it stands under New plugins for that day. Once; the map remembers.
+        return dict(state="submitted", title=f"{safe(one['name'])} ({one['key']})", text=f"{here(one)} goes to the top of [New plugins]({MAP}/#today) within about two hours, and everybody can upvote it. That works once for each plugin. Tell people about it!" + ("" if different else "\n\nWhat does yours do that others don't? Edit the post and say so: it is shown with your plugin."))
     if one:
         return dict(state="nominated", drop=True, close=True, title=f"{safe(one['name'])} ({one['key']})", text=f"{here(one)} is on the map already, so there is nothing left to do. Its stars, version and picture are read again by themselves. Is something wrong on its page, and is it yours? [Correct it]({MEND}).")
     if known and not path:
@@ -126,7 +129,7 @@ def judge(body, author, plugins, get):
     if twin:
         return dict(state="copy", close=True, text=f"This has the same name and description as {here(twin)}, so it does not go on the map twice. If yours is another plugin, give its `plugin.json` a description of its own, edit this post, and I look again.")
     key, like = project + ("/" + folder if folder else ""), similar(m, project, plugins)
-    text = f"Everything needed is there. **{safe(m['title'])}** comes onto the map within about two hours, with [a page of its own]({page(key)})."
+    text = f"Everything needed is there. **{safe(m['title'])}** comes onto the map within about two hours, with [a page of its own]({page(key)}). It also stands under [New plugins]({MAP}/#today), where everybody can upvote it."
     if like:
         text += "\n\nLike it, and already there:\n" + "\n".join("- " + here(p) for p in like)
         if not different:
