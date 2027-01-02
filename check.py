@@ -127,7 +127,7 @@ def judge(body, author, plugins, get):
     folder, m = next((x for x in found if x[0] == path), found[0])
     twin = copy_of(m, project, plugins)
     if twin:
-        return dict(state="copy", close=True, text=f"This has the same name and description as {here(twin)}, so it does not go on the map twice. If yours is another plugin, give its `plugin.json` a description of its own, edit this post, and I look again.")
+        return dict(state="copy", close=True, text=f"This has the same name and description as {here(twin)}, so I cannot tell them apart yet. **Is yours a remix? Those are very welcome.** Write into the `description` of its `plugin.json` what yours does differently, give it a name of its own if you like, and name the original in the README. Then edit this post, and I look again.")
     key, like = project + ("/" + folder if folder else ""), similar(m, project, plugins)
     text = f"Everything needed is there. **{safe(m['title'])}** comes onto the map within about two hours, with [a page of its own]({page(key)}). It also stands under [New plugins]({MAP}/#today), where everybody can upvote it."
     if like:
